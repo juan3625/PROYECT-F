@@ -54,6 +54,7 @@ interface AppDataContextValue {
   totalIngresosMes: number;
   totalGastosMes: number;
   balanceMes: number;
+  totalAbonosMetasMes: number;
   proximosAVencer: Gasto[];
   cargando: boolean;
   errorCarga: string | null;
@@ -101,6 +102,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const [ingresos, setIngresos] = useState<Ingreso[]>([]);
   const [metasAhorro, setMetasAhorro] = useState<MetaAhorro[]>([]);
   const [prestamos, setPrestamos] = useState<Prestamo[]>([]);
+  const [totalAbonosMetasMes, setTotalAbonosMetasMes] = useState(0);
   const [cargando, setCargando] = useState(true);
   const [errorCarga, setErrorCarga] = useState<string | null>(null);
   const [intentoCarga, setIntentoCarga] = useState(0);
@@ -118,14 +120,16 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       apiFetch<Ingreso[]>("/ingresos", {}, token),
       apiFetch<MetaAhorro[]>("/metas-ahorro", {}, token),
       apiFetch<Prestamo[]>("/prestamos", {}, token),
+      apiFetch<{ total: number }>("/metas-ahorro/abonos-mes", {}, token),
     ])
-      .then(([cat, gas, ing, metas, prest]) => {
+      .then(([cat, gas, ing, metas, prest, abonos]) => {
         if (cancelado) return;
         setCategorias(cat);
         setGastos(gas);
         setIngresos(ing);
         setMetasAhorro(metas);
         setPrestamos(prest);
+        setTotalAbonosMetasMes(abonos.total);
       })
       .catch((err) => {
         console.error("No se pudieron cargar los datos de Findrix:", err);
@@ -161,12 +165,17 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   };
 
   const abonarMeta = async (metaId: string, monto: number) => {
+    const metaAnterior = metasAhorro.find((meta) => meta.id === metaId);
     const actualizada = await apiFetch<MetaAhorro>(
       `/metas-ahorro/${metaId}/abonos`,
       { method: "POST", body: JSON.stringify({ monto }) },
       token
     );
     setMetasAhorro((prev) => prev.map((m) => (m.id === metaId ? actualizada : m)));
+    if (metaAnterior) {
+      const aplicado = Math.max(0, actualizada.montoActual - metaAnterior.montoActual);
+      setTotalAbonosMetasMes((prev) => prev + aplicado);
+    }
   };
 
   const abonarPrestamo = async (prestamoId: string, monto: number) => {
@@ -251,7 +260,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     () => ingresosDelMes.reduce((sum, i) => sum + i.monto, 0),
     [ingresosDelMes]
   );
-  const balanceMes = totalIngresosMes - totalGastosMes;
+  const balanceMes = totalIngresosMes - totalGastosMes - totalAbonosMetasMes;
 
   const proximosAVencer = useMemo(
     () =>
@@ -272,6 +281,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     totalIngresosMes,
     totalGastosMes,
     balanceMes,
+    totalAbonosMetasMes,
     proximosAVencer,
     cargando,
     errorCarga,

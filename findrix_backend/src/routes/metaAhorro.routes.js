@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getMetas, postMeta, putMeta, postAbono } from "../controllers/metaAhorro.controller.js";
+import { getMetas, getAbonosMes, postMeta, putMeta, postAbono } from "../controllers/metaAhorro.controller.js";
 
 export const metaAhorroRoutes = Router();
 
@@ -55,8 +55,16 @@ export const metaAhorroRoutes = Router();
  *               monto:
  *                 type: number
  *                 example: 50000
+ * /api/metas-ahorro/abonos-mes:
+ *   get:
+ *     summary: Total abonado a metas en el mes actual
+ *     tags: [Metas de ahorro]
+ *     responses:
+ *       200:
+ *         description: Total de ahorro apartado durante el mes actual
  */
 metaAhorroRoutes.get("/", getMetas);
+metaAhorroRoutes.get("/abonos-mes", getAbonosMes);
 metaAhorroRoutes.post("/", postMeta);
 metaAhorroRoutes.put("/:id", putMeta);
 metaAhorroRoutes.post("/:id/abonos", postAbono);

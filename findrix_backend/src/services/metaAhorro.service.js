@@ -5,6 +5,17 @@ export async function listar(usuarioId) {
   return metaAhorroRepository.listar(usuarioId);
 }
 
+export async function totalAbonadoMes(usuarioId) {
+  const hoy = new Date();
+  const inicio = new Date(Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), 1));
+  const fin = new Date(Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth() + 1, 1));
+  return metaAhorroRepository.totalAbonadoMes(
+    usuarioId,
+    inicio.toISOString().slice(0, 10),
+    fin.toISOString().slice(0, 10)
+  );
+}
+
 export async function crear(usuarioId, datos) {
   return metaAhorroRepository.crear(usuarioId, datos);
 }

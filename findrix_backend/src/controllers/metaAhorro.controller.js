@@ -7,6 +7,11 @@ export const getMetas = asyncHandler(async (req, res) => {
   res.status(200).json(metas);
 });
 
+export const getAbonosMes = asyncHandler(async (req, res) => {
+  const total = await metaService.totalAbonadoMes(req.usuarioId);
+  res.status(200).json({ total });
+});
+
 export const postMeta = asyncHandler(async (req, res) => {
   const datos = await crearMetaSchema.validateAsync(req.body);
   const meta = await metaService.crear(req.usuarioId, datos);

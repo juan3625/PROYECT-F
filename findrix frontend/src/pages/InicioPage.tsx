@@ -15,6 +15,7 @@ export function InicioPage() {
     balanceMes,
     totalIngresosMes,
     totalGastosMes,
+    totalAbonosMetasMes,
     gastosDelMes,
     categorias,
     proximosAVencer,
@@ -47,7 +48,7 @@ export function InicioPage() {
         <p className="text-xs font-medium uppercase tracking-wide text-secondary">
           Disponible este mes
         </p>
-        <p className="mt-1 text-xs text-secondary/80">Ingresos menos gastos registrados</p>
+        <p className="mt-1 text-xs text-secondary/80">Ingresos menos gastos y ahorro apartado</p>
         <p className="mt-1 font-display text-3xl">{formatoMoneda(balanceMes)}</p>
         <div className="mt-4 grid grid-cols-2 gap-4 sm:flex sm:gap-8">
           <div className="min-w-0">
@@ -57,6 +58,10 @@ export function InicioPage() {
           <div className="min-w-0">
             <p className="text-xs text-secondary">↓ Gastos</p>
             <p className="text-sm font-semibold text-secondary">{formatoMoneda(totalGastosMes)}</p>
+          </div>
+          <div className="min-w-0">
+            <p className="text-xs text-secondary">↗ Metas</p>
+            <p className="text-sm font-semibold text-gold">{formatoMoneda(totalAbonosMetasMes)}</p>
           </div>
         </div>
       </div>

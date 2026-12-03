@@ -47,7 +47,9 @@ La instalación y actualización están documentadas en:
 sql/README.md
 ```
 
-Para una base nueva, ejecuta `sql/schema.sql` y después las migraciones numeradas en orden. Para una base existente, ejecuta únicamente las migraciones pendientes; no uses `schema.sql` como actualización destructiva.
+Para una base nueva, ejecuta `sql/schema.sql` y después las migraciones numeradas en orden, incluida `sql/migrations/006_historial_abonos_metas.sql`. Para una base existente, ejecuta únicamente las migraciones pendientes; no uses `schema.sql` como actualización destructiva.
+
+Los abonos nuevos a metas se guardan en `abono_meta`. Findrix usa ese historial para restar del disponible del mes el dinero apartado, sin volver a descontar abonos de meses anteriores.
 
 ## Variables de entorno
 
