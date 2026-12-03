@@ -22,9 +22,20 @@ findrix_backend/sql/migrations/001_recuperacion_contrasena.sql
 findrix_backend/sql/migrations/002_auth_google.sql
 findrix_backend/sql/migrations/003_notificacion_suscripcion.sql
 findrix_backend/sql/migrations/004_integridad_app_actualizada.sql
+findrix_backend/sql/migrations/005_administracion_usuarios.sql
 ```
 
 Si la base ya contiene datos, no ejecutes `schema.sql` como actualización. Usa únicamente las migraciones pendientes.
+
+Después de crear la cuenta que tendrá control administrativo, asígnale el rol una sola vez desde pgAdmin:
+
+```sql
+UPDATE usuario
+SET rol = 'administrador', actualizado_en = now()
+WHERE correo = 'correo-del-administrador';
+```
+
+El panel administrativo estará en `Más > Administración`. No se puede desactivar la propia cuenta ni dejar al sistema sin un administrador activo.
 
 ## 3. Configurar el backend
 
