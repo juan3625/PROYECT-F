@@ -1,0 +1,51 @@
+```mermaid
+flowchart LR
+  U[Usuario] --> F[Frontend React + TypeScript]
+  A[Administrador] --> F
+  F --> C[API REST Express]
+  C --> AU[Auth JWT / Google]
+  C --> S[Services: lógica de negocio]
+  S --> R[Repositories: SQL y mapeos]
+  R --> DB[(PostgreSQL)]
+  C --> SW[Swagger /api/docs]
+```
+
+```mermaid
+flowchart TB
+  U[Usuario final] --> L[Iniciar sesión / registrarse]
+  L --> I[Inicio]
+  I --> M[Movimientos]
+  I --> G[Metas]
+  I --> X[Más]
+  X --> C[Categorías]
+  X --> A[Ajustes]
+  A --> N[Notificaciones]
+  ADM[Administrador] --> P[Administración]
+  P --> CU[Consultar cuentas]
+  P --> ES[Activar o desactivar cuenta]
+  ADM --> ED[Editar meta]
+```
+
+```mermaid
+sequenceDiagram
+  actor Admin as Administrador
+  participant UI as Frontend
+  participant API as API Express
+  participant Auth as Middleware JWT/Rol
+  participant DB as PostgreSQL
+  Admin->>UI: Abre Administración
+  UI->>API: GET /api/admin/usuarios
+  API->>Auth: Verifica token y rol
+  Auth->>DB: Consulta cuenta actual
+  DB-->>Auth: rol=administrador, activo=true
+  Auth-->>API: Autoriza
+  API->>DB: Lista cuentas
+  DB-->>API: Cuentas y estados
+  API-->>UI: 200 JSON
+  Admin->>UI: Activa o desactiva cuenta
+  UI->>API: PATCH /api/admin/usuarios/:id/activo
+  API->>Auth: Verifica rol y reglas
+  API->>DB: Actualiza activo
+  DB-->>API: Cuenta actualizada
+  API-->>UI: 200 JSON
+```
