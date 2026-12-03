@@ -9,6 +9,7 @@ export function MetaCard({
   montoTotal,
   etiquetaFecha,
   onAbonar,
+  onEditar,
   textoAccion = "Agregar dinero",
 }: {
   nombre: string;
@@ -17,6 +18,7 @@ export function MetaCard({
   montoTotal: number;
   etiquetaFecha?: string;
   onAbonar: () => void;
+  onEditar?: () => void;
   textoAccion?: string;
 }) {
   return (
@@ -37,12 +39,22 @@ export function MetaCard({
       </div>
       <ProgressBar valor={montoActual / montoTotal} />
 
-      <button
-        onClick={onAbonar}
-        className="mt-3 w-full rounded-xl border border-primary py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-surface"
-      >
-        {textoAccion}
-      </button>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <button
+          onClick={onAbonar}
+          className="rounded-xl border border-primary py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-surface"
+        >
+          {textoAccion}
+        </button>
+        {onEditar && (
+          <button
+            onClick={onEditar}
+            className="rounded-xl border border-secondary py-2 text-sm font-semibold text-primary-dark transition-colors hover:bg-secondary/20"
+          >
+            Editar
+          </button>
+        )}
+      </div>
     </div>
   );
 }

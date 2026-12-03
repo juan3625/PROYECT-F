@@ -11,6 +11,9 @@ CREATE TABLE IF NOT EXISTS usuario (
   contrasena          TEXT,
   google_sub          TEXT UNIQUE,
   correo_verificado   BOOLEAN NOT NULL DEFAULT false,
+  rol                 TEXT NOT NULL DEFAULT 'usuario',
+  activo              BOOLEAN NOT NULL DEFAULT true,
+  actualizado_en      TIMESTAMPTZ NOT NULL DEFAULT now(),
   creado_en           TIMESTAMPTZ NOT NULL DEFAULT now(),
   CONSTRAINT chk_usuario_metodo_acceso
     CHECK (contrasena IS NOT NULL OR google_sub IS NOT NULL)

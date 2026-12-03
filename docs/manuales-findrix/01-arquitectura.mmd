@@ -1,0 +1,9 @@
+flowchart LR
+  U[Usuario] --> F[Frontend React + TypeScript]
+  A[Administrador] --> F
+  F --> C[API REST Express]
+  C --> AU[Auth JWT / Google]
+  C --> S[Services: lógica de negocio]
+  S --> R[Repositories: SQL y mapeos]
+  R --> DB[(PostgreSQL)]
+  C --> SW[Swagger /api/docs]

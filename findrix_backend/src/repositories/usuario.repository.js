@@ -1,6 +1,6 @@
 import { pool } from "../config/db.js";
 
-const COLUMNAS_USUARIO = "id, nombre, correo, contrasena, google_sub, correo_verificado";
+const COLUMNAS_USUARIO = "id, nombre, correo, contrasena, google_sub, correo_verificado, rol, activo";
 
 function aCamel(row) {
   return {
@@ -10,6 +10,8 @@ function aCamel(row) {
     contrasena: row.contrasena,
     googleSub: row.google_sub,
     correoVerificado: row.correo_verificado,
+    rol: row.rol ?? "usuario",
+    activo: row.activo ?? true,
   };
 }
 

@@ -15,6 +15,7 @@ import { PerfilPage } from "./pages/PerfilPage";
 import { SeguridadPage } from "./pages/SeguridadPage";
 import { AjustesPage } from "./pages/AjustesPage";
 import { EconomiaPage } from "./pages/EconomiaPage";
+import { AdministracionPage } from "./pages/AdministracionPage";
 
 function App() {
   return (
@@ -36,6 +37,7 @@ function App() {
           <Route path="/mas/seguridad" element={<SeguridadPage />} />
           <Route path="/mas/ajustes" element={<AjustesPage />} />
           <Route path="/mas/economia" element={<EconomiaPage />} />
+          <Route path="/mas/administracion" element={<AdministracionPage />} />
         </Route>
       </Route>
     </Routes>

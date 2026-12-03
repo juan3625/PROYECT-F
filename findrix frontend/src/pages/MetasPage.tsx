@@ -3,9 +3,11 @@ import { useOutletContext } from "react-router-dom";
 import { useAppData } from "../context/AppDataContext";
 import { MetaCard } from "../components/metas/MetaCard";
 import { NuevaMetaForm } from "../components/metas/NuevaMetaForm";
+import { EditarMetaForm } from "../components/metas/EditarMetaForm";
 import { Sheet } from "../components/ui/Sheet";
 import { EmptyState } from "../components/ui/EmptyState";
 import type { ShellContext } from "../components/layout/AppShell";
+import type { MetaAhorro } from "../types";
 
 type Tab = "ahorros" | "prestamos";
 
@@ -14,6 +16,7 @@ export function MetasPage() {
   const { abrirRegistro } = useOutletContext<ShellContext>();
   const [tab, setTab] = useState<Tab>("ahorros");
   const [creando, setCreando] = useState(false);
+  const [editando, setEditando] = useState<MetaAhorro | null>(null);
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-5 pt-6 sm:px-8 lg:px-10">
@@ -64,6 +67,7 @@ export function MetasPage() {
                   abrirRegistro({ tab: "abono", origenAbono: { tipo: "ahorro", id: m.id } })
                 }
                 textoAccion="Agregar dinero"
+                onEditar={() => setEditando(m)}
               />
             ))
           : prestamos.map((p) => (
@@ -96,6 +100,9 @@ export function MetasPage() {
           tipoInicial={tab === "ahorros" ? "ahorro" : "prestamo"}
           onListo={() => setCreando(false)}
         />
+      </Sheet>
+      <Sheet abierto={Boolean(editando)} onCerrar={() => setEditando(null)}>
+        {editando && <EditarMetaForm meta={editando} onListo={() => setEditando(null)} />}
       </Sheet>
     </div>
   );
