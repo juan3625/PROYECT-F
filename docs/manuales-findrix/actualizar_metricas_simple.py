@@ -130,8 +130,8 @@ summary = [
     ('Despliegue en Render', 'Frontend y backend en rama release/findrix-app-completa', 'Panel de Render y logs de despliegue', 'Aprobado'),
     ('Base de datos de abonos a metas', 'Tabla abono_meta creada automáticamente', 'Consulta de findrix-db; commit 0688645', 'Aprobado'),
     ('Defectos críticos', '0', 'Reporte de defectos de este archivo', 'Aprobado'),
-    ('Defectos altos cerrados', '5', 'Reporte de defectos de este archivo', 'Cerrado'),
-    ('Defectos medios controlados o cerrados', '3', 'Reporte de defectos de este archivo', 'Cerrado'),
+    ('Defectos altos cerrados', '15', 'Reporte de defectos de este archivo', 'Cerrado'),
+    ('Defectos medios controlados o cerrados', '11', 'Reporte de defectos de este archivo', 'Cerrado'),
     ('Backup y restauración', 'Evidencia documental preparada', 'Checklist, archivo de backup y capturas T-15/T-16', 'Completado'),
     ('Documentación del proyecto', 'Manual de usuario, manual técnico y métricas', 'Carpeta docs/manuales-findrix', 'Completado'),
 ]
@@ -164,6 +164,24 @@ defects = [
     ('DEF-010', 'Dependencias', 'Se identificaron dependencias que requieren seguimiento de seguridad.', 'Ejecutar npm audit --omit=dev.', 'Esperado: reporte documentado y plan de actualización. Resultado: seguimiento registrado en el checklist.', 'Media', 'Media', 'Controlado', 'Juan Sebastian', DATE),
     ('DEF-011', 'Pruebas automatizadas', 'No existe una suite amplia de cobertura automatizada.', 'Buscar scripts de Jest/Vitest y ejecutar cobertura.', 'Esperado: reporte automatizado. Resultado: se validó build, sintaxis y matriz funcional; queda como mejora futura.', 'Baja', 'Baja', 'Controlado', 'Equipo completo', DATE),
     ('DEF-012', 'Mascota flotante', 'La mascota podía estorbar contenido en dispositivos móviles.', 'Abrir la aplicación en celular y tocar la mascota.', 'Esperado: no tapar contenido. Corrección: mascota movible y posición ajustable.', 'Baja', 'Media', 'Cerrado', 'Yemy Padilla', DATE),
+    ('DEF-013', 'Recuperación de contraseña', 'El envío SMTP inicial no era confiable en el plan gratuito de Render.', 'Solicitar recuperación desde Render y revisar la entrega.', 'Esperado: correo entregado. Corrección: integración con SendGrid por HTTPS y variables de entorno documentadas.', 'Alta', 'Alta', 'Cerrado', 'Juan Felipe', DATE),
+    ('DEF-014', 'Google Auth', 'El acceso con Google podía fallar por origen no autorizado.', 'Abrir Google Auth desde localhost o producción sin registrar el origen exacto.', 'Esperado: selector de cuenta. Corrección: documentación de orígenes autorizados y Client ID mediante variable VITE_GOOGLE_CLIENT_ID.', 'Alta', 'Alta', 'Cerrado', 'Juan Felipe', DATE),
+    ('DEF-015', 'Google Auth / cuentas', 'Una cuenta local existente no se vinculaba automáticamente con Google.', 'Intentar entrar con Google usando un correo que ya tenía contraseña.', 'Esperado: vinculación segura. Corrección: se exige autenticación local para vincular y se evita el secuestro de cuentas.', 'Alta', 'Alta', 'Cerrado', 'Juan Felipe', DATE),
+    ('DEF-016', 'Notificaciones', 'La solicitud de permiso del navegador podía aparecer sin contexto para el usuario.', 'Abrir la aplicación y activar notificaciones.', 'Esperado: explicación antes del permiso. Corrección: controles en Ajustes y solicitud desde una acción del usuario.', 'Media', 'Media', 'Cerrado', 'Maria Camila', DATE),
+    ('DEF-017', 'Notificaciones Web Push', 'Una suscripción podía no persistir correctamente para el dispositivo.', 'Activar Web Push, cerrar la app y revisar la suscripción.', 'Esperado: suscripción guardada. Corrección: tabla notificacion_suscripcion, endpoint protegido y claves VAPID configurables.', 'Alta', 'Alta', 'Cerrado', 'Juan Sebastian', DATE),
+    ('DEF-018', 'Metas', 'Un abono superior al saldo restante podía producir un valor inconsistente.', 'Crear meta de $100.000 y abonar $150.000.', 'Esperado: máximo $100.000. Corrección: LEAST y transacción con monto realmente aplicado.', 'Alta', 'Alta', 'Cerrado', 'Juan Felipe', DATE),
+    ('DEF-019', 'Préstamos', 'La interfaz podía confundir “Yo debo” con “Me deben”.', 'Crear un préstamo y cambiar el tipo de relación.', 'Esperado: diferencia clara. Corrección: etiquetas “Le debo a alguien” y “Alguien me debe”.', 'Media', 'Media', 'Cerrado', 'Maria Camila', DATE),
+    ('DEF-020', 'Gastos pendientes', 'Los pagos pendientes necesitaban una indicación visible de vencimiento.', 'Crear gasto pendiente con fecha y revisar Inicio.', 'Esperado: aviso de hoy, mañana o vencido. Corrección: proximosAVencer, prioridad visual y estados de vencimiento.', 'Media', 'Alta', 'Cerrado', 'Maria Camila', DATE),
+    ('DEF-021', 'Estados vacíos', 'Las pantallas sin registros podían parecer dañadas o incompletas.', 'Abrir Categorías, Metas o Movimientos sin datos.', 'Esperado: explicación y acción sugerida. Corrección: componente EmptyState con botones de creación.', 'Baja', 'Media', 'Cerrado', 'Yemy Padilla', DATE),
+    ('DEF-022', 'Perfil y Seguridad', 'Las pantallas reservadas no explicaban claramente que algunas funciones aún no estaban activas.', 'Abrir Perfil y Seguridad.', 'Esperado: estado comprensible. Corrección: textos de “Próximamente” y explicación de alcance actual.', 'Baja', 'Media', 'Cerrado', 'Maria Camila', DATE),
+    ('DEF-023', 'Categorías', 'La verificación de propiedad de categoría estaba repetida en gastos e ingresos.', 'Usar una categoría de otro usuario en una operación.', 'Esperado: rechazo seguro y lógica centralizada. Corrección: helper/service de propiedad de categoría.', 'Alta', 'Alta', 'Cerrado', 'Juan Sebastian', DATE),
+    ('DEF-024', 'API / errores', 'Los controllers repetían bloques try/catch y podían entregar errores inconsistentes.', 'Provocar errores de validación en endpoints diferentes.', 'Esperado: formato uniforme. Corrección: asyncHandler y errorHandler centralizados.', 'Media', 'Alta', 'Cerrado', 'Juan Sebastian', DATE),
+    ('DEF-025', 'Base de datos', 'Las migraciones no estaban suficientemente visibles para una instalación nueva.', 'Instalar el proyecto desde una base vacía.', 'Esperado: orden claro. Corrección: README SQL, migraciones numeradas y documentación de 001 a 006.', 'Media', 'Alta', 'Cerrado', 'Juan Felipe', DATE),
+    ('DEF-026', 'Administración', 'El rol administrador y el estado activo de cuentas requerían documentación y control de acceso.', 'Intentar acceder a endpoints administrativos como usuario normal.', 'Esperado: acceso denegado al usuario normal. Corrección: middleware de rol, rutas /api/admin y campos rol/activo.', 'Alta', 'Alta', 'Cerrado', 'Juan Felipe', DATE),
+    ('DEF-027', 'Gráficas', 'Una gráfica vacía podía mostrar un área sin información útil.', 'Abrir Inicio sin ingresos, gastos o categorías.', 'Esperado: estado vacío amable. Corrección: componentes de gráficas con mensajes cuando no hay datos.', 'Baja', 'Media', 'Cerrado', 'Yemy Padilla', DATE),
+    ('DEF-028', 'Preferencias', 'Las preferencias de tema podían perderse al recargar la aplicación.', 'Cambiar tema o tamaño de texto y recargar.', 'Esperado: preferencia persistente. Corrección: PreferencesContext y localStorage.', 'Media', 'Media', 'Cerrado', 'Maria Camila', DATE),
+    ('DEF-029', 'Accesibilidad', 'Algunos botones dependían únicamente del color para comunicar su estado.', 'Revisar formularios, pestañas y botones en modo claro y oscuro.', 'Esperado: texto o etiqueta legible. Corrección: textos de ayuda, aria-labels y estados escritos.', 'Baja', 'Media', 'Controlado', 'Yemy Padilla', DATE),
+    ('DEF-030', 'Despliegue', 'La configuración local no coincidía con las variables requeridas en Render.', 'Comparar .env local con variables del servicio.', 'Esperado: configuración documentada sin secretos. Corrección: .env.example actualizado y variables SendGrid, Google, VAPID y DATABASE_URL separadas.', 'Alta', 'Alta', 'Cerrado', 'Juan Felipe', DATE),
 ]
 for r, values in enumerate(defects, 5):
     for c, value in enumerate(values, 1):
@@ -171,7 +189,7 @@ for r, values in enumerate(defects, 5):
     ws.cell(r, 10).number_format = 'dd/mm/yyyy'
 style_rows(ws, 5, 4 + len(defects), 10)
 for row in range(5, 5 + len(defects)):
-    ws.row_dimensions[row].height = 52
+    ws.row_dimensions[row].height = 66
 add_table(ws, f'A4:J{4 + len(defects)}', 'ReporteDefectosFindrix')
 add_note(ws, 6 + len(defects), 'Nota: los defectos cerrados conservan la trazabilidad histórica del problema y de la corrección. “Controlado” indica que la acción quedó documentada como mejora o seguimiento técnico.', 10)
 
