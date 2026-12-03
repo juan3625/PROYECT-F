@@ -11,10 +11,18 @@ CREATE TABLE IF NOT EXISTS usuario (
   contrasena          TEXT,
   google_sub          TEXT UNIQUE,
   correo_verificado   BOOLEAN NOT NULL DEFAULT false,
+  rol                 TEXT NOT NULL DEFAULT 'usuario',
+  activo              BOOLEAN NOT NULL DEFAULT true,
   creado_en           TIMESTAMPTZ NOT NULL DEFAULT now(),
+  actualizado_en      TIMESTAMPTZ NOT NULL DEFAULT now(),
   CONSTRAINT chk_usuario_metodo_acceso
-    CHECK (contrasena IS NOT NULL OR google_sub IS NOT NULL)
+    CHECK (contrasena IS NOT NULL OR google_sub IS NOT NULL),
+  CONSTRAINT chk_usuario_rol
+    CHECK (rol IN ('usuario', 'administrador'))
 );
+
+CREATE INDEX IF NOT EXISTS idx_usuario_activo ON usuario(activo);
+CREATE INDEX IF NOT EXISTS idx_usuario_rol ON usuario(rol);
 
 -- Categorías propias de cada usuario.
 CREATE TABLE IF NOT EXISTS categoria (

@@ -62,4 +62,6 @@ export interface Usuario {
   id: string;
   nombre: string;
   correo: string;
+  rol: "usuario" | "administrador";
+  activo: boolean;
 }

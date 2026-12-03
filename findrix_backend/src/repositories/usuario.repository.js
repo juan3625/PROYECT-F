@@ -1,6 +1,6 @@
 import { pool } from "../config/db.js";
 
-const COLUMNAS_USUARIO = "id, nombre, correo, contrasena, google_sub, correo_verificado";
+const COLUMNAS_USUARIO = "id, nombre, correo, contrasena, google_sub, correo_verificado, rol, activo";
 
 function aCamel(row) {
   return {
@@ -10,6 +10,8 @@ function aCamel(row) {
     contrasena: row.contrasena,
     googleSub: row.google_sub,
     correoVerificado: row.correo_verificado,
+    rol: row.rol,
+    activo: row.activo,
   };
 }
 
@@ -29,6 +31,14 @@ export async function crear({ nombre, correo, contrasena }) {
     [nombre, correo, contrasena]
   );
   return aCamel(rows[0]);
+}
+
+export async function buscarPorId(id) {
+  const { rows } = await pool.query(
+    `SELECT ${COLUMNAS_USUARIO} FROM usuario WHERE id = $1`,
+    [id]
+  );
+  return rows[0] ? aCamel(rows[0]) : null;
 }
 
 export async function buscarPorGoogleSub(googleSub) {

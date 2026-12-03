@@ -6,7 +6,8 @@ import { ingresoRoutes } from "./ingreso.routes.js";
 import { metaAhorroRoutes } from "./metaAhorro.routes.js";
 import { prestamoRoutes } from "./prestamo.routes.js";
 import { notificacionRoutes } from "./notificacion.routes.js";
-import { requiereAuth } from "../middlewares/auth.js";
+import { administracionRoutes } from "./administracion.routes.js";
+import { requiereAuth, requiereAdmin } from "../middlewares/auth.js";
 
 export const apiRoutes = Router();
 
@@ -19,3 +20,4 @@ apiRoutes.use("/ingresos", requiereAuth, ingresoRoutes);
 apiRoutes.use("/metas-ahorro", requiereAuth, metaAhorroRoutes);
 apiRoutes.use("/prestamos", requiereAuth, prestamoRoutes);
 apiRoutes.use("/notificaciones", requiereAuth, notificacionRoutes);
+apiRoutes.use("/admin", requiereAuth, requiereAdmin, administracionRoutes);

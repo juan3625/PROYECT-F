@@ -60,6 +60,7 @@ interface AppDataContextValue {
   marcarGastoPagado: (gastoId: string) => Promise<void>;
   agregarCategoria: (input: NuevaCategoriaInput) => Promise<void>;
   crearMeta: (input: NuevaMetaInput) => Promise<void>;
+  actualizarMeta: (metaId: string, input: NuevaMetaInput) => Promise<void>;
   crearPrestamo: (input: NuevoPrestamoInput) => Promise<void>;
   categoriaPorId: (id: string) => Categoria | undefined;
 }
@@ -197,6 +198,15 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     setMetasAhorro((prev) => [...prev, nueva]);
   };
 
+  const actualizarMeta = async (metaId: string, input: NuevaMetaInput) => {
+    const actualizada = await apiFetch<MetaAhorro>(
+      `/metas-ahorro/${metaId}`,
+      { method: "PUT", body: JSON.stringify(input) },
+      token
+    );
+    setMetasAhorro((prev) => prev.map((meta) => (meta.id === metaId ? actualizada : meta)));
+  };
+
   const crearPrestamo = async (input: NuevoPrestamoInput) => {
     const nuevo = await apiFetch<Prestamo>(
       "/prestamos",
@@ -254,6 +264,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     marcarGastoPagado,
     agregarCategoria,
     crearMeta,
+    actualizarMeta,
     crearPrestamo,
     categoriaPorId,
   };

@@ -1,3 +1,4 @@
+import { Pencil } from "lucide-react";
 import { Icon } from "../ui/Icon";
 import { ProgressBar } from "../ui/ProgressBar";
 import { formatoMoneda } from "../../utils/format";
@@ -10,6 +11,7 @@ export function MetaCard({
   etiquetaFecha,
   onAbonar,
   textoAccion = "Agregar dinero",
+  onEditar,
 }: {
   nombre: string;
   icono: string;
@@ -18,6 +20,7 @@ export function MetaCard({
   etiquetaFecha?: string;
   onAbonar: () => void;
   textoAccion?: string;
+  onEditar?: () => void;
 }) {
   return (
     <div className="rounded-2xl border border-secondary/40 bg-surface p-4">
@@ -28,7 +31,14 @@ export function MetaCard({
           </span>
           <span className="text-sm font-semibold text-primary-dark">{nombre}</span>
         </div>
-        <span className="text-xs text-neutral">{etiquetaFecha ?? "Sin fecha"}</span>
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-neutral">{etiquetaFecha ?? "Sin fecha"}</span>
+          {onEditar && (
+            <button onClick={onEditar} aria-label={`Editar ${nombre}`} title="Editar meta" className="rounded-lg p-1.5 text-neutral hover:bg-base-soft hover:text-primary">
+              <Pencil size={15} />
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="mb-1.5 flex items-center justify-between text-sm">
