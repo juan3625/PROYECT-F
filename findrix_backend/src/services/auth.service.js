@@ -60,10 +60,18 @@ export async function loginConGoogle({ idToken }) {
 
   const existente = await usuarioRepository.buscarPorCorreo(identidad.correo);
   if (existente) {
-    throw new ErrorApi(
-      409,
-      "Ya existe una cuenta con ese correo. Inicia sesión con tu contraseña para vincular Google de forma segura."
+    if (!existente.activo) {
+      throw new ErrorApi(401, "La cuenta está desactivada. Contacta al administrador.");
+    }
+    const actualizado = await usuarioRepository.vincularGooglePorCorreo(
+      identidad.correo,
+      identidad.googleSub
     );
+    if (!actualizado) {
+      throw new ErrorApi(409, "No se pudo vincular la cuenta de Google.");
+    }
+    const usuario = usuarioPublico(actualizado);
+    return { usuario, token: firmarToken(usuario) };
   }
 
   try {

@@ -41,6 +41,17 @@ export async function buscarPorGoogleSub(googleSub) {
   return rows[0] ? aCamel(rows[0]) : null;
 }
 
+export async function vincularGooglePorCorreo(correo, googleSub) {
+  const { rows } = await pool.query(
+    `UPDATE usuario
+     SET google_sub = $1, correo_verificado = true, actualizado_en = now()
+     WHERE correo = $2 AND (google_sub IS NULL OR google_sub = $1)
+     RETURNING ${COLUMNAS_USUARIO}`,
+    [googleSub, correo]
+  );
+  return rows[0] ? aCamel(rows[0]) : null;
+}
+
 export async function crearConGoogle({ nombre, correo, googleSub }) {
   const { rows } = await pool.query(
     `INSERT INTO usuario (nombre, correo, contrasena, google_sub, correo_verificado)

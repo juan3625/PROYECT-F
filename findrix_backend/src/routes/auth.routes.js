@@ -82,7 +82,7 @@ authRoutes.post("/login", postLogin);
  *       200:
  *         description: Respuesta con el mismo formato del login tradicional.
  *       409:
- *         description: El correo ya pertenece a una cuenta con contraseña.
+ *         description: No se pudo vincular el identificador Google a la cuenta.
  */
 authRoutes.post("/google", limitarRecuperacion, postGoogle);
 
