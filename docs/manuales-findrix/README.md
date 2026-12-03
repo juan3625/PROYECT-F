@@ -8,6 +8,7 @@ Esta carpeta contiene la actualización de documentación realizada con base en 
 - `Manual-Tecnico-Findrix-SENA.docx`: manual técnico con la estructura oficial y marcadores T-01 a T-17.
 - `Tablero-Findrix-SENA.xlsx`: tablero Kanban con Pendiente, En progreso, En revisión y Hecho.
 - `Metricas-y-defectos-Findrix-SENA.xlsx`: métricas, reporte de defectos y checklist de cierre.
+- `Backup-estructural-Findrix-2026-12-03.sql`: esquema y migraciones disponibles, sin filas reales de producción.
 - `diagramas-findrix.mmd`: fuente conjunta de diagramas.
 - `01-arquitectura.mmd`, `02-casos-uso.mmd`, `03-secuencia-admin.mmd`: fuentes editables de diagramas.
 - `rendered/`: versiones PNG para insertar en los manuales.
@@ -29,6 +30,10 @@ Esta carpeta contiene la actualización de documentación realizada con base en 
 - Resultados de casos de prueba todavía no ejecutados.
 - Defectos adicionales que no hayan sido reproducidos.
 - Validación final de la instructora.
+
+## Alcance del respaldo
+
+El archivo `Backup-estructural-Findrix-2026-12-03.sql` permite reconstruir la estructura conocida de Findrix en una base PostgreSQL vacía. No es un `pg_dump` de `findrix-db` y no contiene usuarios, movimientos, metas, préstamos, tokens ni suscripciones reales. Para una copia completa con datos se debe ejecutar `pg_dump` desde un entorno autorizado con acceso a la base correspondiente.
 
 ## Funcionalidad administrativa implementada
 
