@@ -18,11 +18,7 @@ function crearTransporter() {
 
 export async function enviarEnlaceRestablecimiento({ correo, enlace }) {
   if (!smtpConfigurado()) {
-    if (process.env.NODE_ENV !== "production") {
-      console.info(`[Findrix] Enlace de recuperación para ${correo}: ${enlace}`);
-      return;
-    }
-    throw new Error("SMTP no está configurado.");
+    throw new Error("El servicio de correo no está configurado. Define SMTP_HOST, SMTP_USER y SMTP_PASSWORD.");
   }
 
   await crearTransporter().sendMail({

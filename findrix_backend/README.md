@@ -59,9 +59,15 @@ DATABASE_URL=postgres://usuario:contrasena@localhost:5432/findrix
 JWT_SECRET=coloca_aqui_un_secreto_largo_y_aleatorio
 JWT_EXPIRES_IN=7d
 FRONTEND_URL=http://localhost:5173
+SMTP_HOST=smtp.example.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=usuario_smtp
+SMTP_PASSWORD=contrasena_smtp
+SMTP_FROM="Findrix <no-reply@example.com>"
 ```
 
-Google, SMTP y VAPID requieren configuración propia del entorno. No se guardan credenciales reales en el repositorio.
+SMTP es obligatorio para la recuperación por correo: si no está configurado o el proveedor rechaza el envío, la API devuelve un error y no simula que el mensaje fue enviado. En Render, registra estas variables como Environment Variables; nunca publiques la contraseña SMTP en el repositorio. Google y VAPID también requieren configuración propia del entorno.
 
 ## Ejecutar
 
