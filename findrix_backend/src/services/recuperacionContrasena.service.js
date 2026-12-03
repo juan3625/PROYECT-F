@@ -28,11 +28,9 @@ export async function solicitarRecuperacion({ correo }) {
 
     const base = process.env.FRONTEND_URL ?? "http://localhost:5173";
     const enlace = `${base.replace(/\/$/, "")}/restablecer-contrasena?token=${token}`;
-    try {
-      await enviarEnlaceRestablecimiento({ correo: usuario.correo, enlace });
-    } catch (error) {
-      console.error("No se pudo enviar el correo de recuperación:", error);
-    }
+    // No confirmar el envío si SMTP falla. La respuesta pública sigue siendo
+    // genérica para no revelar si la cuenta existe.
+    await enviarEnlaceRestablecimiento({ correo: usuario.correo, enlace });
   }
 
   return { mensaje: MENSAJE_SOLICITUD };

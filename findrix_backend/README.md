@@ -61,9 +61,12 @@ DATABASE_URL=postgres://usuario:contrasena@localhost:5432/findrix
 JWT_SECRET=coloca_aqui_un_secreto_largo_y_aleatorio
 JWT_EXPIRES_IN=7d
 FRONTEND_URL=http://localhost:5173
+SENDGRID_API_KEY=SG_reemplaza_con_tu_clave
+SENDGRID_FROM=correo-remitente-verificado@example.com
+SENDGRID_FROM_NAME=Findrix
 ```
 
-Google, SMTP y VAPID requieren configuración propia del entorno. No se guardan credenciales reales en el repositorio.
+La recuperación usa la API HTTPS de SendGrid, compatible con Render Free. Si SendGrid no está configurado o rechaza el envío, la API devuelve un error y no simula que el mensaje fue enviado. En Render, registra estas variables como Environment Variables; nunca publiques la API key en el repositorio. El remitente debe estar verificado en SendGrid. Google y VAPID también requieren configuración propia del entorno.
 
 ## Ejecutar
 
