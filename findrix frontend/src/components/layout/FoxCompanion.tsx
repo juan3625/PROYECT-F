@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { MessageCircle, X } from "lucide-react";
 import { useAppData } from "../../context/AppDataContext";
 import { formatoMoneda } from "../../utils/format";
@@ -6,11 +6,78 @@ import { leerCaja, saldoEfectivo } from "../../utils/cashFirst";
 import findrixIcon from "../../assets/findrix-icon.png";
 
 type Mood = "feliz" | "atento" | "preocupado";
+type Position = { x: number; y: number };
+
+const FOX_POSITION_KEY = "findrix-fox-companion-position";
+
+function limitarPosicion(position: Position, width: number, height: number): Position {
+  return {
+    x: Math.max(0, Math.min(position.x, window.innerWidth - width)),
+    y: Math.max(0, Math.min(position.y, window.innerHeight - height)),
+  };
+}
 
 export function FoxCompanion() {
   const { balanceMes, proximosAVencer } = useAppData();
   const [cash, setCash] = useState(() => saldoEfectivo(leerCaja()));
   const [abierto, setAbierto] = useState(false);
+  const [posicion, setPosicion] = useState<Position | null>(null);
+  const [arrastrando, setArrastrando] = useState(false);
+  const inicioArrastre = useRef<Position | null>(null);
+  const seMovio = useRef(false);
+
+  useEffect(() => {
+    try {
+      const guardada = JSON.parse(localStorage.getItem(FOX_POSITION_KEY) ?? "null") as Position | null;
+      if (guardada && Number.isFinite(guardada.x) && Number.isFinite(guardada.y)) {
+        setPosicion(guardada);
+      }
+    } catch {
+      // Si no hay una posición válida, se utiliza la ubicación predeterminada.
+    }
+  }, []);
+
+  useEffect(() => {
+    const reajustar = () => {
+      setPosicion((actual) => {
+        if (!actual) return actual;
+        const elemento = document.querySelector<HTMLElement>(".fox-companion");
+        return elemento ? limitarPosicion(actual, elemento.offsetWidth, elemento.offsetHeight) : actual;
+      });
+    };
+    window.addEventListener("resize", reajustar);
+    return () => window.removeEventListener("resize", reajustar);
+  }, []);
+
+  const iniciarArrastre = (event: PointerEvent<HTMLDivElement>) => {
+    const elemento = event.currentTarget;
+    const rect = elemento.getBoundingClientRect();
+    inicioArrastre.current = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    seMovio.current = false;
+    elemento.setPointerCapture(event.pointerId);
+    setArrastrando(true);
+  };
+
+  const moverMascota = (event: PointerEvent<HTMLDivElement>) => {
+    if (!arrastrando || !inicioArrastre.current) return;
+    if (Math.abs(event.movementX) + Math.abs(event.movementY) > 1) seMovio.current = true;
+    const elemento = event.currentTarget;
+    const siguiente = limitarPosicion(
+      { x: event.clientX - inicioArrastre.current.x, y: event.clientY - inicioArrastre.current.y },
+      elemento.offsetWidth,
+      elemento.offsetHeight
+    );
+    setPosicion(siguiente);
+  };
+
+  const terminarArrastre = (event: PointerEvent<HTMLDivElement>) => {
+    if (!arrastrando) return;
+    const elemento = event.currentTarget;
+    if (elemento.hasPointerCapture(event.pointerId)) elemento.releasePointerCapture(event.pointerId);
+    setArrastrando(false);
+    inicioArrastre.current = null;
+    if (posicion) localStorage.setItem(FOX_POSITION_KEY, JSON.stringify(posicion));
+  };
 
   useEffect(() => {
     const actualizar = () => setCash(saldoEfectivo(leerCaja()));
@@ -26,12 +93,27 @@ export function FoxCompanion() {
   }[mood]), [mood, proximosAVencer.length]);
 
   return (
-    <div className="fox-companion" aria-live="polite">
+    <div
+      className={`fox-companion${arrastrando ? " fox-companion--dragging" : ""}`}
+      style={posicion ? { left: posicion.x, top: posicion.y, right: "auto", bottom: "auto" } : undefined}
+      aria-live="polite"
+      onPointerDown={iniciarArrastre}
+      onPointerMove={moverMascota}
+      onPointerUp={terminarArrastre}
+      onPointerCancel={terminarArrastre}
+      title="Arrastra el zorrito para moverlo"
+    >
       <button
         type="button"
-        onClick={() => setAbierto((value) => !value)}
+        onClick={() => {
+          if (seMovio.current) {
+            seMovio.current = false;
+            return;
+          }
+          setAbierto((value) => !value);
+        }}
         className={`fox-companion__button fox-companion__button--${mood}`}
-        aria-label="Abrir consejo del zorrito"
+        aria-label="Abrir consejo del zorrito o arrastrar para moverlo"
         aria-expanded={abierto}
       >
         <span className="fox-companion__character" aria-hidden="true">
