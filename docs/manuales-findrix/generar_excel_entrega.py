@@ -28,15 +28,16 @@ wb=Workbook(); ws=wb.active; ws.title='Tablero Kanban'
 headers=['Pendiente','En progreso','En revisión','Hecho']
 style_sheet(ws,'Tablero de seguimiento Findrix',headers)
 items=[
- ('Manual de usuario conforme guía SENA','Equipo documentación','02/12/2026','Secciones U-01 a U-15 y control documental','En revisión'),
- ('Manual técnico conforme guía SENA','Equipo documentación','02/12/2026','Secciones T-01 a T-17 y control documental','En revisión'),
- ('Rol administrador exclusivo','Backend/frontend','02/12/2026','Middleware 403, menú oculto y panel de cuentas','Hecho'),
- ('Activar/desactivar cuentas','Backend/frontend','02/12/2026','No propia cuenta; no último admin; migración 005','Hecho'),
- ('Editar metas propias','Backend/frontend','02/12/2026','PUT autenticado con validación de propiedad y botón Editar para usuarios','Hecho'),
- ('Backup y restauración PostgreSQL','Equipo técnico','[PENDIENTE]','Backup generado y restauración verificada','Pendiente'),
- ('Métricas y reporte de defectos','QA','02/12/2026','Casos reales, estados y defectos sin inventar','En revisión'),
- ('Capturas U-01 a U-15 y T-01 a T-17','Equipo documentación','[PENDIENTE]','Cada marcador reemplazado por evidencia real','Pendiente'),
- ('Revisión final de instructora','Instructora','[PENDIENTE]','Cumplimiento de guía y lista de chequeo','Pendiente'),
+	 ('Análisis y reorganización del backend','Juan Felipe / Juan Sebastian','01/09/2026 a 07/09/2026','Repositorios, servicios, validaciones y manejo uniforme de errores','En progreso'),
+	 ('Adaptación responsive y usabilidad','Juan Sebastian / Maria Camila','08/09/2026 a 14/09/2026','Vistas para celular, tablet y computador; modales y navegación','En revisión'),
+	 ('Gráficas, ajustes visuales y animación','Yemy Padilla / Maria Camila','15/09/2026 a 21/09/2026','Gráficas con Recharts, preferencias visuales y transición de inicio','Hecho'),
+	 ('Recuperación de contraseña y Google Auth','Juan Felipe / Yemy Padilla','22/09/2026 a 28/09/2026','Tokens de recuperación, Google Identity Services y migraciones','Hecho'),
+	 ('Notificaciones, preferencias y mascota arrastrable','Yemy Padilla / Juan Sebastian','29/09/2026 a 05/10/2026','Preferencias, Web Push, recordatorios y posición persistente','Hecho'),
+	 ('Rol administrador y administración de cuentas','Juan Felipe / Juan Sebastian','06/10/2026 a 12/10/2026','Rol protegido, activación/desactivación y permisos sin afectar metas propias','Hecho'),
+	 ('Manuales técnico y de usuario según guía SENA','Maria Camila / Juan Felipe','13/10/2026 a 19/10/2026','Estructura documental SENA, ISO/IEC 25010 y marcadores de capturas reales','En revisión'),
+	 ('Métricas, defectos y evidencias de calidad','Yemy Padilla / Maria Camila','20/10/2026 a 26/10/2026','Resultados comprobados; datos no disponibles quedan como [PENDIENTE]','En revisión'),
+	 ('Backup y restauración PostgreSQL','Juan Sebastian / Juan Felipe','27/10/2026 a 02/11/2026','Ejecución y evidencia de pg_dump/restauración aún no comprobadas','Pendiente'),
+	 ('Capturas finales y revisión de instructora','Juan Felipe / Maria Camila','03/11/2026 a 09/11/2026','Reemplazar marcadores y validar la lista de chequeo con evidencia real','Pendiente'),
 ]
 for item in items:
     col=headers.index(item[4])+1
